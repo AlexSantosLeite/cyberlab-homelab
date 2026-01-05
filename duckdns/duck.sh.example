@@ -1,0 +1,10 @@
+#!/bin/bash
+
+# Atualiza DuckDNS
+# Substitua os valores abaixo pelos seus dados reais
+
+DOMAIN="SEU_DOMINIO"
+TOKEN="SEU_TOKEN"
+
+echo url="https://www.duckdns.org/update?domains=$DOMAIN&token=$TOKEN&ip=" \
+| curl -k -o ~/duckdns/duck.log -K -

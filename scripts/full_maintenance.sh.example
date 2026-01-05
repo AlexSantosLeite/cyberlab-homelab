@@ -1,0 +1,18 @@
+#!/bin/bash
+
+# ===== CONFIGURAÇÕES =====
+BACKUP_DIR="/home/USUARIO/backup"
+EMAIL_DESTINO="email@exemplo.com"
+RETENCAO=4
+
+# ===== ATUALIZA SISTEMA =====
+sudo apt update && sudo apt upgrade -y
+
+# ===== BACKUP PIVPN =====
+tar -czf "$BACKUP_DIR/pivpn_backup_$(date +%F).tar.gz" /etc/wireguard /etc/pivpn
+
+# ===== ROTACIONA BACKUPS =====
+ls -tp $BACKUP_DIR/*.tar.gz | grep -v '/$' | tail -n +$((RETENCAO+1)) | xargs -r rm --
+
+# ===== NOTIFICAÇÃO =====
+echo "Manutenção semanal concluída com sucesso" | msmtp $EMAIL_DESTINO

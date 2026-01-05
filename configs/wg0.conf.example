@@ -1,0 +1,8 @@
+[Interface]
+Address = 10.0.0.1/24
+ListenPort = 51820
+PrivateKey = CHAVE_PRIVADA_AQUI
+
+[Peer]
+PublicKey = CHAVE_PUBLICA_CLIENTE
+AllowedIPs = 10.0.0.2/32
